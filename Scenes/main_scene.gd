@@ -18,6 +18,8 @@ var can_restart = false #NEW
 @onready var borders = $Borders
 @onready var score_label = $UI/Label #NEW
 @onready var message_label = $UI/MessageLabel #NEW
+@onready var fog = $BottomFog
+@onready var snow = $Snow
 
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
@@ -44,6 +46,8 @@ func _process(delta: float) -> void:
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()
 	icicles.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
+	snow.position.x = player.position.x + 100
+	fog.position.x = player.position.x + 100
 	icicles.scored.connect(_on_scored) #NEW
 	# connect each pair's "scored" signal to our function below, just like we did with the coins!
 	add_child(icicles)
