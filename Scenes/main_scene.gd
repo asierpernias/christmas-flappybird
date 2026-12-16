@@ -1,6 +1,6 @@
 extends Node
 
-const icicles_scene = preload("res://scenes/icicles.tscn")
+const icicles_scene = preload("res://Scenes/icicles.tscn")
 
 const SPACING = 450.0
 const SPAWN_AHEAD = 1500.0
