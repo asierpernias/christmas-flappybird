@@ -45,6 +45,7 @@ func _process(delta: float) -> void:
 
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()
+	icicles.scored.connect(Callable(player, "increase_speed"))
 	icicles.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
 	snow.position.x = player.position.x + 100
 	fog.position.x = player.position.x + 100
